@@ -9,6 +9,7 @@ import Education from './components/Education';
 import About from './components/About';
 import Contact from './components/Contact';
 import TetrisEgg from './components/TetrisEgg';
+import StarTrail from './components/StarTrail';
 import ClickSound from './components/ClickSound';
 import MobileSoundToggle from './components/MobileSoundToggle';
 import { sections } from './data/portfolioData';
@@ -113,6 +114,7 @@ export default function App() {
         </main>
       </div>
       <TetrisEgg />
+      <StarTrail />
       <ClickSound enabled={soundOn} />
       <MobileSoundToggle soundOn={soundOn} onToggle={() => setSoundOn((s) => !s)} />
     </div>
