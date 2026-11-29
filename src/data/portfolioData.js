@@ -188,7 +188,7 @@ export const techStack = [
   { name: 'Database', note: 'Data storage', items: [['MySQL', 'Relational database'], ['SQLAlchemy', 'ORM']] },
   { name: 'AI integration', note: 'Generative AI, voice and vision', items: [['Google Gemini API', 'Generative AI'], ['Speech-to-text and text-to-speech', 'Voice'], ['MediaPipe', 'Pose estimation']] },
   { name: 'QA & testing', note: 'Testing and code quality', items: [['PHPUnit', 'PHP testing'], ['Vitest', 'JavaScript testing'], ['ESLint', 'Linting'], ['Laravel Pint', 'Code style'], ['Manual testing', 'Hands-on QA of every release']] },
-  { name: 'AI tools', note: 'How I work with AI', items: [['Claude', 'AI assistant'], ['Antigravity', 'AI coding agent']] },
+  { name: 'AI tools', note: 'How I work with AI', items: [['Claude', 'AI assistant'], ['Antigravity', 'AI coding agent'], ['Qoder', 'Agentic coding assistant']] },
 ];
 
 /* ---------- About gallery ---------- */
@@ -202,6 +202,17 @@ export const gallery = [
 
 /* ---------- Education & events ---------- */
 export const education = [
-  { name: 'BS Computer Science', what: 'STI College Lucena. Currently in 4th year.', where: 'Expected graduation · July 2027' },
-  { name: 'Tagisan ng Talino CodeFest', what: 'Joined with my team as a participant.', where: 'Hackathon · March 2026' },
+  { kind: 'school', name: 'BS Computer Science', what: 'STI College Lucena. Currently in 4th year.', where: 'Expected graduation · July 2027' },
+  { kind: 'event', name: 'Tagisan ng Talino CodeFest', what: 'Joined with my team as a participant.', where: 'Hackathon · March 2026',
+    image: B + 'images/tagisan-codefest.jpg',
+    alt: 'STI Lucena students competing in the Tagisan ng Talino CodeFest 2025-2026 computer lab',
+  },
+  {
+    kind: 'event',
+    name: 'College Research Symposium',
+    what: 'Pitched our thesis capstone, ACES LMS, to fellow students during STI College Week.',
+    where: 'STI College Lucena · 2026',
+    image: B + 'images/research-symposium.jpg',
+    alt: 'Presenting the ACES LMS thesis capstone on stage at the STI College Lucena research symposium',
+  },
 ];

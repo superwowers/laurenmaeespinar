@@ -94,6 +94,20 @@
   .role{padding:16px 18px}.role h4{margin:0 0 6px;font-size:15px}
   .role p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--mute)}
   .role small{display:block;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+  #education .edurow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:2px auto 20px;padding:13px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:1040px}
+  #education .edurow b{font-size:15px;font-weight:600;color:var(--ink)}
+  #education .edurow span{font-size:12.5px;color:var(--mute)}
+  #education .edurow small{margin-left:auto;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+  #education .roles{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin:0 auto;max-width:1040px}
+  #education .role{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  #education .role .pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--chip)}
+  #education .role .pic .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.1);transform:scale(1.04);opacity:.85}
+  #education .role .pic img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+  #education .role .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;min-width:0}
+  #education .role h4{font-size:15px;margin:0 0 6px;letter-spacing:-.01em}
+  #education .role p{margin:0 0 14px}
+  #education .role small{margin-top:auto}
+  @media(max-width:760px){#education .roles{grid-template-columns:minmax(0,1fr)}#education .edurow small{margin-left:0;width:100%}}
   .gcal{overflow-x:auto;margin-top:6px;padding-bottom:4px}.gcal svg{display:block;min-width:700px;width:100%;max-width:1000px;height:auto;margin:0 auto}
   .gl{font:400 7.5px 'JetBrains Mono',ui-monospace,monospace;fill:var(--mute)}
   .lv{fill:#ebedf0;background:#ebedf0}.lv1{fill:#c4c8ce;background:#c4c8ce}.lv2{fill:#8b9098;background:#8b9098}.lv3{fill:#4a4e56;background:#4a4e56}.lv4{fill:#0b0b0d;background:#0b0b0d}
@@ -294,28 +308,22 @@ pre{overflow-wrap:anywhere}
 .cico svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:600px){.socials{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- Mobile: flat photo grid instead of the sideways 3D strip, tidy Gmail row ---------- */
+/* ---------- Mobile: compact equal photo grid instead of the sideways 3D strip, tidy Gmail row ---------- */
 @media (max-width:900px){
-  .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;margin:14px 0 0}
-  .gi,.gi.wide,.gi.mfull{flex:none !important;min-width:0}
-  .gi.wide,.gi.mfull{grid-column:1 / -1}
+  .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;overflow:visible;margin:14px 0 0}
+  .gi,.gi.wide,.gi.mfull,.gi:first-child{flex:none !important;min-width:0;grid-column:auto}
   .gbox{height:auto;display:block}
-  .gp{width:100%;height:190px;transform:none;border-radius:16px}
-  .gi.wide .gp,.gi.mfull .gp{height:170px}
-  .gl{margin-top:8px}
+  .gp,.gi.wide .gp,.gi.mfull .gp,.gi:first-child .gp{width:100%;height:auto;aspect-ratio:1/1;transform:none;border-radius:14px}
+  .gi:hover .gp,.gi.on .gp{transform:none;box-shadow:0 10px 24px var(--shadow)}
+  .gl{margin-top:7px;font-size:10.5px}
   .mail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
   .mail .grow{min-width:0}
   .mail .rv{font-size:12px;overflow-wrap:anywhere}
   .mail .btn{grid-column:1 / -1;width:100%;text-align:center;justify-content:center;box-sizing:border-box}
   .mail .btn + .btn{margin-top:-4px}
 }
-@media (max-width:900px){
-  .gi:first-child{grid-column:1 / -1}
-  .gi:first-child .gp{height:300px}
-  .gp{width:100%;margin:0}
-}
-@media (max-width:900px){
-  .gi:hover .gp,.gi.on .gp{transform:none;box-shadow:0 10px 24px var(--shadow)}
+@media (min-width:600px) and (max-width:900px){
+  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* ---------- "How it works" steps: one vertical list, on every screen size ---------- */
